@@ -30,7 +30,7 @@ function build(){
 const put=(g,c)=>g.drawImage(c,0,0,W,H);
 
 const vid=document.createElement('video');Object.assign(vid,{muted:true,loop:true,playsInline:true,preload:'auto'});let round=0;
-const starts=[3,8,14,5];                                     // أرقام أعمال ملونة يبدي منها الريل كل دورة
+const starts=[3,6,10,11];                                     // أرقام أعمال ملونة يبدي منها الريل كل دورة
 const cuts=()=>window.reelCuts||[0];
 function filmOn(on){if(on&&vid.paused){if(!vid.src)vid.src='reel.mp4';vid.play().catch(()=>{})}else if(!on&&!vid.paused)vid.pause()}
 
@@ -84,7 +84,7 @@ function draw(t){
 // الخلفية تحت الشعار: أشرطة فيلم من الأعمال، دخان، ضوء من ألوان الريل، وموجة وغبار ويا كل ضربة
 const bg=document.getElementById('fxbg'),bx=bg.getContext('2d'),sec=bg.parentElement;
 let bw0=0,bh0=0,K=1,ox=0,oy=0,u=1;                           // مقاس القسم، مركز الشعار، وحجم وحدة الشعار
-const thumbs=(window.reelWorks||[]).map(id=>{const c=document.createElement('canvas');c.width=128;c.height=160;const g=c.getContext('2d');g.fillStyle='#222';g.fillRect(0,0,128,160);
+const thumbs=(window.reelWorks||[]).map(id=>{const c=document.createElement('canvas');c.width=128;c.height=160;const g=c.getContext('2d');g.beginPath();g.roundRect?.(0,0,128,160,14);g.roundRect&&g.clip();g.fillStyle='#222';g.fillRect(0,0,128,160);
  return{id,c,load(){const im=new Image;im.onload=()=>{const k=Math.max(128/im.width,160/im.height);g.filter='grayscale(1) contrast(1.1)';g.drawImage(im,64-im.width*k/2,80-im.height*k/2,im.width*k,im.height*k);if(still)back0()};im.src=`p/${id}.jpg`}}});
 let loaded=false;const loadThumbs=()=>{if(!loaded){loaded=true;thumbs.forEach(x=>x.load())}};
 const puff=document.createElement('canvas');puff.width=puff.height=256;{const g=puff.getContext('2d');for(let i=0;i<26;i++){const a=i*2.4,d=i*3.1,x=128+Math.cos(a)*d,y=128+Math.sin(a)*d*.8,q=26+(i*37%34),e=g.createRadialGradient(x,y,0,x,y,q);e.addColorStop(0,'#ffffff1c');e.addColorStop(1,'#fff0');g.fillStyle=e;g.fillRect(0,0,256,256)}}
